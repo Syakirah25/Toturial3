@@ -300,24 +300,19 @@ private String operator = "";
             double secondNumber = Double.parseDouble(txtDisplay.getText());
             double result = 0;
             switch (operator) {
-                case "+":
-                result = firstNumber + secondNumber;
+                case "+" -> result = firstNumber + secondNumber;
+                case "-" -> result = firstNumber - secondNumber;
+                case "*" -> result = firstNumber * secondNumber;
+                case "/" -> {
+                    if (secondNumber != 0) {
+                        result = firstNumber / secondNumber;
+                    } else {
+                        txtDisplay.setText("Error: Div by 0");
+                        operator = "";
+                        return;
+                    }
                 break;
-                case "-":
-                result = firstNumber - secondNumber;
-                break;
-                case "*":
-                result = firstNumber * secondNumber;
-                break;
-                case "/":
-                if (secondNumber != 0) {
-                    result = firstNumber / secondNumber;
-                } else {
-                    txtDisplay.setText("Error: Div by 0");
-                    operator = "";
-                    return;
                 }
-                break;
             }
             txtDisplay.setText(String.valueOf(result));
             operator = "";
